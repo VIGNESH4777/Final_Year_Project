@@ -11,6 +11,7 @@ const STAGES = [
   ['score', 'Comparing meaning and scoring'],
   ['report', 'Writing the PDF report'],
 ]
+const ENGINE = { crnn: 'the built-in handwriting model', trocr: 'Microsoft TrOCR', tesseract: 'Tesseract', 'pdf-text-layer': 'the PDF text layer' }
 const tone = (p) => (p >= 70 ? 'var(--ok)' : p >= 40 ? 'var(--mid)' : 'var(--pen)')
 
 function Progress({ ev }) {
@@ -123,7 +124,7 @@ function Done({ ev, setEv }) {
             <h1>{ev.student_name || 'Student'}{ev.roll_number && <span className="muted" style={{ fontWeight: 500, fontSize: '0.55em' }}> {ev.roll_number}</span>}</h1>
             <span className="grade-stamp" key={r.grade + ev.mode} aria-label={`Grade ${r.grade}`} title={r.grade === "O" ? "Outstanding" : `Grade ${r.grade}`}>{r.grade}</span>
           </div>
-          <p>{ev.exam_title || 'Answer script'}. {r.pages} page{r.pages > 1 ? 's' : ''} read with {r.ocr_engine} at {Math.round(r.ocr_confidence * 100)}% confidence.</p>
+          <p>{ev.exam_title || 'Answer script'}. {r.pages} page{r.pages > 1 ? 's' : ''} read with {ENGINE[r.ocr_engine] || r.ocr_engine} at {Math.round(r.ocr_confidence * 100)}% confidence.</p>
         </div>
         <div className="result-actions">
           <div className="segmented" role="group" aria-label="Evaluation mode">
