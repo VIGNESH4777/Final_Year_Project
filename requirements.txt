@@ -1,0 +1,23 @@
+# Backend + inference
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+sqlalchemy>=2.0
+pydantic>=2.6
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+joblib>=1.3
+onnxruntime>=1.17
+tokenizers>=0.15
+opencv-python-headless>=4.9
+pymupdf>=1.24
+pillow>=10.0
+reportlab>=4.0
+pyspellchecker>=0.8
+requests>=2.31
+beautifulsoup4>=4.12
+torch>=2.2            # CRNN handwriting model (CPU build is enough)
+
+# Optional: Microsoft TrOCR engine (downloads from the Hugging Face Hub on first use)
+transformers>=4.40

@@ -1,0 +1,7 @@
+# Extra packages to retrain the models in ml/
+-r requirements.txt
+fonttools>=4.47
+onnx>=1.16
+pandas>=2.1
+matplotlib>=3.8
+pytest>=8.0

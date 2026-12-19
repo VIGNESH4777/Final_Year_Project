@@ -1,0 +1,14 @@
+{
+  "sample_answer_script.pdf": {
+    "1": "Overfitting happens when a model learns the training data too well including the noise. It gives high accuracy on training data but performs poorly on new test data. We can reduce it using regularization, dropout and early stopping.",
+    "2": "Backpropagation is used to train neural networks. It finds the gradient of the loss with respect to each weight using the chain rule and sends the error backward from output layer to input layer. Then weights are updated by gradient descent.",
+    "3": "In supervised learning the data is labelled, so every input has an output, like classification. Unsupervised learning has no labels and it finds patterns, like clustering.",
+    "4": "Activation function decides if a neuron fires. Example sigmoid."
+  },
+  "sample_answer_script_2.pdf": {
+    "1": "Overfitting means the model is very simple and cannot learn the training data properly.",
+    "2": "Backpropagation moves the error backward through the network and changes the weights.",
+    "3": "Supervised learning uses labelled data. Unsupervised learning uses unlabelled data to find groups such as clustering.",
+    "4": "It adds non linearity so the network can learn complex patterns, otherwise it is just a linear model. Examples are ReLU and sigmoid and tanh."
+  }
+}
