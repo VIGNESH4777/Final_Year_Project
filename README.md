@@ -20,17 +20,37 @@ All numbers below come from `ml/results/*.json` and are reproduced by the traini
 **Answer scoring** – 3,088 human-graded student answers (Mohler/Texas ASAG + DigiKlausur),
 5-fold cross-validation **grouped by question**, so every test question is unseen.
 
-<!-- RESULTS_SCORING -->
+| Model | Pearson r | Within 1 mark (of 5) | Grade-band accuracy | Band QWK | MAE (marks) |
+|---|---|---|---|---|---|
+| **Ensemble (final): fine-tuned BERT + random forest** | 0.592 | 71.4% | 70.7% | 0.489 | 0.65 |
+| Fine-tuned MiniLM (Siamese BERT regressor) | 0.559 | 69.0% | 68.0% | 0.454 | 0.66 |
+| Random forest on 12 BERT + lexical features | 0.535 | 68.8% | 67.2% | 0.412 | 0.69 |
+| Gradient boosting | 0.531 | 68.7% | 66.9% | 0.407 | 0.68 |
+| MLP | 0.524 | 68.3% | 66.5% | 0.407 | 0.69 |
+| Ridge regression | 0.520 | 66.6% | 65.8% | 0.407 | 0.68 |
+| Baseline: plain BERT cosine similarity | 0.376 | 36.1% | 35.4% | 0.192 | 1.43 |
+
+Per dataset (ensemble): Mohler r = 0.505, DigiKlausur r = 0.650. Bands: incorrect (<40%), partial, correct (≥80%). Training also uses copies of every answer with simulated OCR errors, so scores stay stable when recognition is imperfect.
 
 **Handwriting recognition (CRNN-CTC)** – trained on 100,000 synthetic handwritten lines
 rendered in 50 handwriting fonts with scan distortions; tested on 6,000 lines in **8 handwriting
 styles never seen in training**.
 
-<!-- RESULTS_OCR -->
+| Test set | Character error rate | Word error rate | Lines read perfectly |
+|---|---|---|---|
+| Seen handwriting styles (5,000 lines) | 1.10% | 4.53% | 92.4% |
+| **Unseen handwriting styles** (6,000 lines) | **1.00%** | **4.70%** | **91.3%** |
+
+Synthetic data is cleaner than real scans; on very untidy real handwriting choose the TrOCR engine.
 
 **End-to-end** on the two bundled sample scripts (unseen handwriting fonts):
 
-<!-- RESULTS_E2E -->
+| Script | Handwriting font (unseen) | Answer text error after correction | Easy | Moderate | Strict | Time |
+|---|---|---|---|---|---|---|
+| `sample_answer_script.pdf` | Kalam | 0.0% characters | 19.5/20 | 17/20 | 12.5/20 | ~5 s |
+| `sample_answer_script_2.pdf` | Indie Flower | 3.0% characters | 18.5/20 | 13.5/20 | 7.5/20 | ~5 s |
+
+Script 1 is a strong student; script 2 has a conceptually wrong Q1 ("overfitting = model too simple"), which every mode penalises.
 
 | Figure | |
 |---|---|

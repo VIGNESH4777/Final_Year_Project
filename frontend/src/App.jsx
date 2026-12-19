@@ -3,6 +3,7 @@ import Home from './pages/Home.jsx'
 import Evaluate from './pages/Evaluate.jsx'
 import History from './pages/History.jsx'
 import Result from './pages/Result.jsx'
+import { api } from './api.js'
 
 // Tiny hash router: #/  #/evaluate  #/history  #/result/<id>
 function useRoute() {
@@ -52,6 +53,8 @@ function Nav({ route }) {
 
 export default function App() {
   const route = useRoute()
+  const [offline, setOffline] = useState(false)
+  useEffect(() => { api.health().catch(() => setOffline(true)) }, [])
   let page
   if (route.startsWith('/result/')) page = <Result id={route.split('/')[2]} />
   else if (route === '/evaluate') page = <Evaluate />
@@ -61,6 +64,12 @@ export default function App() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Nav route={route} />
+      {offline && (
+        <p className="offline-note" role="status">
+          You are viewing the website without its server. Browsing works; to evaluate scripts, run the backend
+          (<code>uvicorn app.main:app</code>) and open this site from it.
+        </p>
+      )}
       <main id="main" key={route}>{page}</main>
       <footer className="footer">
         <div className="footer-inner">

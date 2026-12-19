@@ -16,7 +16,8 @@ const json = (body) => ({ method: 'POST', headers: { 'Content-Type': 'applicatio
 
 export const api = {
   health: () => req('/api/health'),
-  metrics: () => req('/api/model-metrics'),
+  // falls back to the metrics bundled at build time when the API is not running
+  metrics: () => req('/api/model-metrics').catch(() => req('./metrics.json')),
   stats: () => req('/api/stats'),
   exams: () => req('/api/exams'),
   createExam: (exam) => req('/api/exams', json(exam)),

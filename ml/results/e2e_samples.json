@@ -5,35 +5,35 @@
       "answer_cer_after_correction": 0.0,
       "answer_wer_after_correction": 0.0,
       "raw_ocr_confidence": 0.986,
-      "seconds": 72.7,
+      "seconds": 6.1,
       "easy": {
-        "total": 20.0,
+        "total": 19.5,
         "max": 20.0,
         "per_question": [
           5.0,
           5.0,
           5.0,
-          5.0
+          4.5
         ]
       },
       "moderate": {
-        "total": 18.0,
+        "total": 17.0,
         "max": 20.0,
         "per_question": [
           5.0,
           5.0,
-          4.5,
-          3.5
+          4.0,
+          3.0
         ]
       },
       "strict": {
-        "total": 14.5,
+        "total": 12.5,
         "max": 20.0,
         "per_question": [
+          4.0,
           4.5,
-          5.0,
           3.0,
-          2.0
+          1.0
         ]
       }
     },
@@ -41,7 +41,7 @@
       "answer_cer_after_correction": 0.0302,
       "answer_wer_after_correction": 0.1194,
       "raw_ocr_confidence": 0.93,
-      "seconds": 59.1,
+      "seconds": 2.5,
       "easy": {
         "total": 18.5,
         "max": 20.0,
@@ -53,23 +53,23 @@
         ]
       },
       "moderate": {
-        "total": 14.0,
+        "total": 13.5,
         "max": 20.0,
         "per_question": [
           2.5,
           3.0,
           3.5,
-          5.0
+          4.5
         ]
       },
       "strict": {
-        "total": 8.5,
+        "total": 7.5,
         "max": 20.0,
         "per_question": [
-          1.0,
+          0.5,
           1.5,
           2.0,
-          4.0
+          3.5
         ]
       }
     }

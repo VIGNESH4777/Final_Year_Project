@@ -1,7 +1,7 @@
 /* ───────────── Fonts (self-hosted, OFL) ───────────── */
-@font-face { font-family: 'Bricolage Grotesque'; src: url('/fonts/BricolageGrotesque.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
-@font-face { font-family: 'Kalam'; src: url('/fonts/Kalam-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Kalam'; src: url('/fonts/Kalam-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url('./fonts/BricolageGrotesque.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: 'Kalam'; src: url('./fonts/Kalam-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Kalam'; src: url('./fonts/Kalam-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
 /* ───────────── Tokens ───────────── */
 :root {
@@ -109,6 +109,9 @@ p { margin: 0; }
   .margin-note { font-size: 0.78rem; left: 46px !important; }
   .hero-actions .btn { flex: 1 1 100%; }
 }
+
+.offline-note { margin: 0; padding: 10px max(24px, calc((100% - 1180px) / 2)); background: var(--mid-soft); color: #6b4a12; font-size: 0.9rem; }
+.offline-note code { font-family: var(--display); font-weight: 600; }
 
 /* ───────────── Buttons ───────────── */
 .btn {
