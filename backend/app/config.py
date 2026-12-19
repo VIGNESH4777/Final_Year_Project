@@ -18,7 +18,7 @@ class Settings:
     root: Path = ROOT
     models_dir: Path = field(default_factory=lambda: Path(_env("MODELS_DIR", str(ROOT / "models"))))
     storage_dir: Path = field(default_factory=lambda: Path(_env("STORAGE_DIR", str(ROOT / "storage"))))
-    database_url: str = _env("DATABASE_URL", f"sqlite:///{ROOT / 'storage' / 'haes.db'}")
+    database_url: str = _env("DATABASE_URL", "")  # empty = SQLite file inside storage_dir
     # OCR engine: "auto" tries CRNN -> TrOCR -> Tesseract; or force "crnn", "trocr", "tesseract"
     ocr_engine: str = _env("OCR_ENGINE", "auto")
     trocr_model: str = _env("TROCR_MODEL", "microsoft/trocr-base-handwritten")
@@ -41,5 +41,7 @@ class Settings:
 
 
 settings = Settings()
+if not settings.database_url:
+    settings.database_url = f"sqlite:///{settings.storage_dir / 'haes.db'}"
 for d in (settings.storage_dir, settings.storage_dir / "uploads", settings.storage_dir / "reports"):
     d.mkdir(parents=True, exist_ok=True)
