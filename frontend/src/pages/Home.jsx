@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { go } from '../App.jsx'
 import { api } from '../api.js'
 import AnswerSheet from '../components/AnswerSheet.jsx'
@@ -88,83 +88,30 @@ function ModesDemo() {
   )
 }
 
-function Metrics() {
-  const [m, setM] = useState(null)
-  const [ref, inView] = useInView({ threshold: 0.2 })
-  useEffect(() => { api.metrics().then(setM).catch(() => setM({})) }, [])
-  const s = m?.scoring, o = m?.ocr
-  const best = s ? (s.models.ensemble?.clean || s.models[s.best_model].clean) : null
-  const pct = (x) => (x == null ? '–' : `${Math.round(x * 100)}%`)
-  const rows = s ? Object.entries(s.models)
-    .map(([k, v]) => [k, v.clean.pearson])
-    .sort((x, y) => y[1] - x[1]) : []
-  const names = { ensemble: 'Ensemble (final)', finetuned_minilm: 'Fine-tuned BERT', random_forest: 'Random forest on features',
-    hist_gradient_boosting: 'Gradient boosting', mlp: 'Neural network (MLP)', ridge: 'Ridge regression', baseline_cosine_only: 'Plain cosine similarity' }
-  return (
-    <section className="section" id="accuracy" ref={ref}>
-      <div className={`wrap ${inView ? 'in-view' : ''}`}>
-        <div className="section-head">
-          <h2>How well it agrees with human examiners</h2>
-          <p>Measured on 3,088 real graded student answers from two public datasets, always on questions the model never saw during training.</p>
-        </div>
-        {!m ? <p className="muted">Loading results…</p> : !s ? <p className="muted">Run the training scripts in <code>ml/</code> to see model results here.</p> : (
-          <>
-            <div className="metrics-grid">
-              <div className="metric"><div className="value">{pct(best.within_1_mark_of_5)}</div><div className="label">Within one mark</div><p className="note">of the human grade on a 5-mark question.</p></div>
-              <div className="metric"><div className="value">{pct(best.band_accuracy)}</div><div className="label">Same grade band</div><p className="note">Incorrect, partial or correct, as the human decided.</p></div>
-              <div className="metric"><div className="value">{best.pearson.toFixed(2)}</div><div className="label">Correlation</div><p className="note">Pearson r between predicted and human scores.</p></div>
-              <div className="metric"><div className="value">{o ? pct(1 - o.test_unseen_writers.cer) : '–'}</div><div className="label">Characters read correctly</div><p className="note">by the handwriting model on writing styles it never trained on.</p></div>
-            </div>
-            <div className="compare">
-              <div>
-                <h3>Scoring models compared</h3>
-                <div className="hbars">
-                  {rows.map(([k, v], i) => (
-                    <div className={`hbar ${i === 0 ? 'best' : ''}`} key={k}>
-                      <span>{names[k] || k}</span>
-                      <div className="track"><div className="fill" style={{ '--v': Math.max(0, v) }} /></div>
-                      <span className="num">{v.toFixed(2)}</span>
-                    </div>
-                  ))}
-                </div>
-                <p className="fine">Pearson correlation with human grades, 5-fold cross-validation grouped by question. Training on pairs with simulated OCR errors keeps scores stable when recognition is imperfect.</p>
-              </div>
-              <div>
-                <h3>Handwriting recognition</h3>
-                {o ? (
-                  <div className="hbars">
-                    {[['Seen writing styles', o.validation_seen_writers], ['Unseen writing styles', o.test_unseen_writers]].map(([lbl, r]) => (
-                      <div key={lbl} style={{ display: 'grid', gap: 10 }}>
-                        <div className="hbar"><span>{lbl}, characters</span><div className="track"><div className="fill" style={{ '--v': 1 - r.cer }} /></div><span className="num">{pct(1 - r.cer)}</span></div>
-                        <div className="hbar"><span>{lbl}, words</span><div className="track"><div className="fill" style={{ '--v': 1 - r.wer }} /></div><span className="num">{pct(1 - r.wer)}</span></div>
-                      </div>
-                    ))}
-                  </div>
-                ) : <p className="muted">OCR model results appear after training.</p>}
-                <p className="fine">CRNN with CTC decoding, trained on 100,000 synthetic handwritten lines in 50 handwriting styles with scanner-style distortions; tested on 8 styles held out entirely. Microsoft TrOCR can be selected per script for untidy real handwriting.</p>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
-    </section>
-  )
-}
+const RESULT_PARTS = [
+  ['Marks for every question', 'Each answer gets its own mark out of the question\'s maximum, plus a total and an overall grade for the script.'],
+  ['The text it read', 'The recognised answer is shown with the key concepts it matched highlighted, so the teacher can check what the system saw.'],
+  ['Missing concepts', 'Ideas from the reference answer that the student left out are listed, which explains where the marks were lost.'],
+  ['Written feedback', 'A short comment for each answer and one for the whole script, ready to share with the student.'],
+  ['Reference answers', 'Type your own, or fetch one from Wikipedia or a web search. The source is shown next to every answer.'],
+  ['Re-mark instantly', 'Switch between Easy, Moderate and Strict on the result page. The handwriting is not read again, so it takes a moment.'],
+  ['PDF report', 'Download a report with question-wise marks, a chart and feedback for the student\'s file.'],
+  ['Saved exams and history', 'Save a question paper once and reuse it for the whole class. Every marked script stays in the history.'],
+]
 
-function Stack() {
-  const items = [
-    ['Handwriting recognition', 'CRNN-CTC (PyTorch), TrOCR, Tesseract'], ['Language model', 'MiniLM Sentence-BERT, fine-tuned'],
-    ['Scoring', 'scikit-learn ensemble, ONNX Runtime'], ['Image processing', 'OpenCV, PyMuPDF, Pillow'],
-    ['Reference answers', 'Teacher, Wikipedia API, web scraping'], ['Backend', 'FastAPI, SQLAlchemy, SQLite'],
-    ['Reports', 'ReportLab PDF'], ['Website', 'React, Vite, CSS'],
-  ]
+function ResultParts() {
   return (
-    <section className="section" style={{ paddingTop: 0 }}>
+    <section className="section" id="results">
       <div className="wrap">
-        <div className="section-head"><h2>Built with</h2></div>
-        <dl className="stack">
-          {items.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-        </dl>
+        <div className="section-head">
+          <h2>What the teacher gets for every script</h2>
+          <p>Every mark comes with the evidence behind it, so the teacher stays in control of the final grade.</p>
+        </div>
+        <div className="features">
+          {RESULT_PARTS.map(([title, text]) => (
+            <div className="feature" key={title}><h3>{title}</h3><p>{text}</p></div>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -196,8 +143,7 @@ export default function Home() {
       </section>
       <Pipeline />
       <ModesDemo />
-      <Metrics />
-      <Stack />
+      <ResultParts />
     </>
   )
 }

@@ -71,18 +71,6 @@ export default function App() {
         </p>
       )}
       <main id="main" key={route}>{page}</main>
-      <footer className="footer">
-        <div className="footer-inner">
-          <div>
-            <strong>Intelligent Handwritten Answer Script Evaluation System</strong>
-            <p>Final year project, Department of Computer Science and Engineering, 2026–27.</p>
-          </div>
-          <div className="footer-team">
-            <p>Team Hackstreak: Thilak S, Udaya Kumar G K, Vishaal S, Vignesh D S</p>
-            <p>Mentor: Satheesh Leo</p>
-          </div>
-        </div>
-      </footer>
     </>
   )
 }

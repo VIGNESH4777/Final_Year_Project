@@ -6,7 +6,7 @@ sqlalchemy>=2.0
 pydantic>=2.6
 numpy>=1.26
 scipy>=1.11
-scikit-learn>=1.4
+scikit-learn==1.9.1     # must match the version models/answer_scorer.joblib was saved with
 joblib>=1.3
 onnxruntime>=1.17
 tokenizers>=0.15

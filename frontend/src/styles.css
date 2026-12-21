@@ -253,31 +253,11 @@ p { margin: 0; }
 .relevance-readout { margin-top: 16px; color: #b8c4dc; font-size: 0.95rem; }
 .relevance-readout strong { color: #fff; }
 
-/* ───────────── Metrics ───────────── */
-.metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink); }
-.metric { padding: 26px 22px 6px 0; border-right: 1px solid var(--rule); }
-.metric + .metric { padding-left: 22px; }
-.metric:last-child { border-right: 0; }
-.metric .value { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-.metric .label { margin-top: 10px; font-weight: 600; }
-.metric .note { margin-top: 6px; color: var(--ink-3); font-size: 0.9rem; line-height: 1.45; }
-@media (max-width: 860px) { .metrics-grid { grid-template-columns: 1fr 1fr; } .metric:nth-child(2) { border-right: 0; } .metric:nth-child(3) { padding-left: 0; } }
-.compare { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-@media (max-width: 860px) { .compare { grid-template-columns: 1fr; } }
-.hbars { display: grid; gap: 12px; margin-top: 18px; }
-.hbar { display: grid; grid-template-columns: 190px 1fr 52px; align-items: center; gap: 12px; font-size: 0.95rem; }
-.hbar .track { height: 12px; background: var(--rule-soft); border-radius: 2px; overflow: hidden; }
-.hbar .fill { height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease-out); }
-.hbar.best .fill { background: var(--pen); }
-.in-view .hbar .fill { transform: scaleX(var(--v)); }
-.hbar .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-.fine { margin-top: 14px; color: var(--ink-3); font-size: 0.88rem; max-width: 62ch; line-height: 1.5; }
-
-/* ───────────── Stack / team ───────────── */
-.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
-.stack div { padding: 18px 18px 18px 0; border-bottom: 1px solid var(--rule); }
-.stack dt { color: var(--ink-3); font-size: 0.88rem; }
-.stack dd { margin: 4px 0 0; font-weight: 600; }
+/* ───────────── What the teacher gets ───────────── */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 28px; border-top: 2px solid var(--ink); }
+.feature { padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.feature h3 { font-size: 1.05rem; }
+.feature p { margin-top: 6px; color: var(--ink-3); font-size: 0.93rem; line-height: 1.5; }
 
 /* ───────────── Forms / evaluate ───────────── */
 .page-head { padding-top: 48px; padding-bottom: 8px; }
@@ -450,12 +430,6 @@ p { margin: 0; }
 .status.done { color: var(--ok); } .status.failed { color: var(--pen); } .status.running, .status.queued { color: var(--mid); }
 .empty { text-align: center; padding: 64px 24px; border: 2px dashed var(--rule); border-radius: 10px; display: grid; gap: 14px; justify-items: center; }
 .table-wrap { overflow-x: auto; }
-
-/* ───────────── Footer ───────────── */
-.footer { border-top: 1px solid var(--rule); padding-block: 36px; color: var(--ink-2); font-size: 0.93rem; }
-.footer-inner { width: min(1180px, 100% - 48px); margin-inline: auto; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-.footer-team { text-align: right; }
-@media (max-width: 700px) { .footer-team { text-align: left; } }
 
 /* ───────────── Reveal on scroll (only where it carries meaning) ───────────── */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
